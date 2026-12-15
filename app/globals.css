@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+  Paleta — método @jorgedaweb (proporção áurea), cor principal da marca:
+  taupe rosé do logo #938177 → H 21,4° · S 19,0% · V 57,6%
+  · claro    S 61,8% · V 81%        → #CF7C4F (terracota, calor do Summer Blond)
+  · escuro   V × 0,382 = 22,0%      → #38312D (carvão quente da vitrine)
+  · destaque H −137,5° · V 95%      → #665DF2 violeta — DESVIO DOCUMENTADO,
+    não usado: destruiria a identidade rosé/neon real da casa.
+  Destaque = neon rosa do espaço físico #F65E8C ("beauty is an attitude").
+*/
+@theme {
+  --color-porcelana: #f2efea;
+  --color-porcelana-2: #eae2d8;
+  --color-taupe: #938177;
+  --color-taupe-suave: #c3ada2;
+  --color-carvao: #38312d;
+  --color-carvao-2: #2b2521;
+  --color-neon: #f65e8c;
+  --color-neon-suave: #ffb3c8;
+  --color-terracota: #cf7c4f;
+  --color-sol: #f2b879;
+  --color-tinta: #38312d;
+  --color-cinza: #7d6f66;
+  --color-linha: #ddd2c6;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-neon: var(--font-caveat), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--color-porcelana);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+::selection {
+  background: var(--color-neon);
+  color: #fff;
+}
+
+/* letreiro de neon: brilho em camadas, como o da parede do salão */
+.neon-texto {
+  color: #ffd7e4;
+  text-shadow:
+    0 0 6px rgba(246, 94, 140, 0.95),
+    0 0 18px rgba(246, 94, 140, 0.75),
+    0 0 42px rgba(246, 94, 140, 0.55),
+    0 0 90px rgba(246, 94, 140, 0.4);
+}
+.neon-pisca {
+  animation: pisca 4.2s ease-in-out infinite;
+}
+@keyframes pisca {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.55; }
+  94% { opacity: 1; }
+  96% { opacity: 0.7; }
+  97% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neon-pisca { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* grão de papel do logo, nas seções claras */
+.papel {
+  background-image: radial-gradient(rgba(147, 129, 119, 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
